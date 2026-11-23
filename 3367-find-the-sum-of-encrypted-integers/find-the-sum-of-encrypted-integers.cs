@@ -5,33 +5,23 @@ public class Solution
     {
         int sum = 0;
 
-        for (int i = 0; i < nums.Length; i++)
+        foreach (int num in nums)
         {
-            int num = nums[i];
-            int max = 0;
-            int digits = 0;
-
             int temp = num;
+            int max = 0;
+            int multiplier = 0;
 
             while (temp > 0)
             {
                 int digit = temp % 10;
 
-                if (digit > max)
-                    max = digit;
+                max = Math.Max(max, digit);
+                multiplier = multiplier * 10 + 1;
 
-                digits++;
                 temp /= 10;
             }
 
-            int cryp = 0;
-
-            for (int j = 0; j < digits; j++)
-            {
-                cryp = cryp * 10 + max;
-            }
-
-            sum += cryp;
+            sum += max * multiplier;
         }
 
         return sum;
